@@ -3,7 +3,7 @@ backend:
   repo: Synkronix/ari_porto
   branch: main
   base_url: https://decap-proxy.synchronix.workers.dev
-  auth_endpoint: /auth
+  auth_endpoint: /login
 
 local_backend: true
 
