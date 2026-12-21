@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { useViewMode } from '../context/ViewModeContext';
 import { heroArtwork } from '../data/portfolio';
 import { cn } from '../lib/cn';
@@ -94,6 +93,33 @@ export function HeroCharacterCanvas({ onOpenSketchbook }: HeroCharacterCanvasPro
 
   return (
     <div ref={boundsRef} className="relative mx-auto w-full max-w-[560px] px-6 pb-12 pt-10 sm:px-10">
+      {[
+        { className: 'left-[46%] -top-1 h-3.5 w-3.5 bg-warm', delay: 0 },
+        { className: '-right-1 top-[34%] h-2.5 w-2.5 border-2 border-accent bg-surface', delay: 0.8 },
+        { className: '-left-1 top-[46%] h-3 w-3 bg-hydro', delay: 1.5 },
+        { className: 'right-[18%] -bottom-1 h-2.5 w-2.5 bg-spark', delay: 2.1 },
+      ].map((diamond) => (
+        <motion.div
+          key={diamond.className}
+          aria-hidden="true"
+          className={`pointer-events-none absolute z-20 ${diamond.className}`}
+          animate={
+            reduced
+              ? undefined
+              : {
+                  rotate: [45, 135, 45],
+                  y: [0, -10, 0],
+                  scale: [1, 1.18, 1],
+                }
+          }
+          transition={
+            reduced
+              ? undefined
+              : { duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: diamond.delay }
+          }
+        />
+      ))}
+
       <motion.button
         type="button"
         onClick={onOpenSketchbook}
@@ -195,7 +221,7 @@ export function HeroCharacterCanvas({ onOpenSketchbook }: HeroCharacterCanvasPro
             ))}
           </motion.div>
 
-          <div className="absolute right-4 top-4 z-20 text-right font-mono text-[10px] tracking-wide text-ink-muted sm:text-[11px]">
+          <div className="absolute left-1/2 top-4 z-20 -translate-x-1/2 whitespace-nowrap text-center font-mono text-[10px] tracking-wide text-ink-muted sm:text-[11px]">
             {mode === 'ART' ? 'LAYER 01: MITA.PNG' : 'VIEW: ELEVATION // NODE 0x1A'}
           </div>
 
@@ -259,29 +285,37 @@ export function HeroCharacterCanvas({ onOpenSketchbook }: HeroCharacterCanvasPro
           </motion.div>
         </motion.div>
 
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 text-accent">
+          <svg viewBox="0 0 200 200" className="h-full w-full" fill="none">
+            <g className="orbit-spin">
+              <circle cx="100" cy="100" r="86" stroke="currentColor" strokeWidth="0.7" strokeDasharray="2 9" opacity="0.45" />
+              <circle cx="100" cy="14" r="2.6" fill="var(--mode-spark)" />
+              <rect x="96" y="10" width="8" height="8" stroke="currentColor" strokeWidth="0.8" transform="rotate(45 100 14)" opacity="0.7" />
+            </g>
+            <g className="orbit-spin-rev">
+              <circle cx="100" cy="100" r="72" stroke="currentColor" strokeWidth="0.6" strokeDasharray="1 13" opacity="0.35" />
+              <circle cx="100" cy="28" r="2" fill="currentColor" opacity="0.8" />
+            </g>
+          </svg>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenSketchbook}
+          aria-label="Open illustration sketchbook"
+          data-cursor="OPEN ART"
+          className="absolute inset-0 z-20 rounded-media"
+        />
+
         <div
           ref={hudRef}
           className={cn(
-            'absolute bottom-4 left-4 z-30 rounded-xs border border-line bg-surface/80 px-2 py-1 font-mono text-[10px] tracking-wide text-ink-muted backdrop-blur-sm sm:text-[11px]',
+            'pointer-events-none absolute bottom-4 left-4 z-30 rounded-xs border border-line bg-surface/80 px-2 py-1 font-mono text-[10px] tracking-wide text-ink-muted backdrop-blur-sm sm:text-[11px]',
             finePointer ? 'block' : 'hidden',
           )}
         >
           POS: 0, 0 • ZOOM: 100%
         </div>
-
-        <motion.button
-          type="button"
-          onClick={onOpenSketchbook}
-          data-cursor="OPEN ART"
-          whileHover={reduced ? undefined : { y: -2, scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-          transition={SPRING}
-          className="absolute bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface/90 px-3 py-2 text-mono-label text-ink shadow-elev-1 backdrop-blur-sm"
-        >
-          <span className="hidden sm:inline">Open Sketchbook</span>
-          <span className="sm:hidden">Art</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-        </motion.button>
       </div>
 
       {heroArtwork.stickers.map((sticker, index) => {

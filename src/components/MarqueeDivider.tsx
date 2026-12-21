@@ -12,7 +12,7 @@ interface MarqueeRowProps {
   outline?: boolean;
 }
 
-function MarqueeRow({
+export function MarqueeRow({
   items,
   direction,
   durationMs,

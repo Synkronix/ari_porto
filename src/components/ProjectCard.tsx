@@ -27,7 +27,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   const mediaTransition: Transition = reduced
     ? { duration: 0.01 }
-    : { duration: 0.22, ease: [0.16, 1, 0.3, 1] };
+    : { duration: 0.34, ease: [0.16, 1, 0.3, 1] };
 
   return (
     <motion.div
@@ -49,9 +49,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {activeMode === 'ART' ? (
                 <motion.div
                   key="art"
-                  initial={{ opacity: 0, scale: reduced ? 1 : 0.985 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: reduced ? 1 : 0.985 }}
+                  initial={{ opacity: 0, scale: reduced ? 1 : 1.02, clipPath: reduced ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }}
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                  exit={{ opacity: 0, scale: reduced ? 1 : 0.98, clipPath: reduced ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)' }}
                   transition={mediaTransition}
                   className="absolute inset-0"
                 >
@@ -71,9 +71,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               ) : (
                 <motion.div
                   key="system"
-                  initial={{ opacity: 0, scale: reduced ? 1 : 0.985 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: reduced ? 1 : 0.985 }}
+                  initial={{ opacity: 0, scale: reduced ? 1 : 1.02, clipPath: reduced ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }}
+                  animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                  exit={{ opacity: 0, scale: reduced ? 1 : 0.98, clipPath: reduced ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)' }}
                   transition={mediaTransition}
                   className="absolute inset-0 bg-[#0B1120] p-3 sm:p-4"
                 >

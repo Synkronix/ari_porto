@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn';
+import { GraphBackdrop } from './GraphBackdrop';
 
 interface AmbientBackdropProps {
   className?: string;
@@ -32,33 +33,7 @@ export function AmbientBackdrop({ className, variant = 'hero' }: AmbientBackdrop
         style={{ animationDuration: '15s', animationDelay: '-8s' }}
       />
 
-      <svg
-        className="absolute inset-0 h-full w-full text-accent/25"
-        viewBox="0 0 1200 800"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        stroke="currentColor"
-      >
-        <g className="draft-spin">
-          <path d="M118 122 H146 M132 108 V136" strokeWidth="1.2" />
-          <circle cx="132" cy="122" r="22" strokeWidth="1" strokeDasharray="3 6" />
-        </g>
-        <g className="draft-spin-rev">
-          <path d="M1086 660 H1114 M1100 646 V674" strokeWidth="1.2" />
-          <circle cx="1100" cy="660" r="28" strokeWidth="1" strokeDasharray="3 6" />
-        </g>
-        <g className="draft-spin-rev">
-          <path d="M1020 164 H1052 M1036 148 V180" strokeWidth="1.2" />
-          <path d="M992 196 L1012 176" strokeWidth="1" />
-          <circle cx="1036" cy="164" r="14" strokeWidth="1" />
-        </g>
-        <g opacity="0.7">
-          <path d="M60 420 H260 M60 408 V432 M260 408 V432" strokeWidth="1" />
-          <path d="M940 540 H1140 M940 528 V552 M1140 528 V552" strokeWidth="1" />
-          <path d="M620 740 V792 M608 792 H632" strokeWidth="1" />
-          <path d="M420 64 H520 M420 56 V72 M520 56 V72" strokeWidth="1" />
-        </g>
-      </svg>
+      <GraphBackdrop className="absolute inset-0 opacity-70" />
     </div>
   );
 }

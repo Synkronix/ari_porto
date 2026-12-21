@@ -314,6 +314,31 @@
     will-change: transform;
   }
 
+  .orbit-spin {
+    animation: spinSlow 30s linear infinite;
+    transform-origin: center;
+  }
+
+  .orbit-spin-rev {
+    animation: spinSlow 44s linear infinite reverse;
+    transform-origin: center;
+  }
+
+  .graph-drift {
+    animation: graphDrift 18s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .graph-drift-rev {
+    animation: graphDrift 24s ease-in-out infinite alternate-reverse;
+    will-change: transform;
+  }
+
+  .graph-flow {
+    stroke-dasharray: 6 12;
+    animation: graphFlow 4.5s linear infinite;
+  }
+
   .text-outline {
     color: transparent;
     -webkit-text-stroke: 1px var(--mode-accent);
@@ -361,6 +386,21 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes graphDrift {
+  0% {
+    transform: translate3d(-14px, -10px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, 12px, 0) scale(1.03);
+  }
+}
+
+@keyframes graphFlow {
+  to {
+    stroke-dashoffset: -36;
   }
 }
 
@@ -419,7 +459,12 @@
   .orb-float,
   .draft-spin,
   .draft-spin-rev,
-  .spin-slow {
+  .spin-slow,
+  .orbit-spin,
+  .orbit-spin-rev,
+  .graph-drift,
+  .graph-drift-rev,
+  .graph-flow {
     animation: none !important;
   }
 

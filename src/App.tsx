@@ -4,7 +4,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStack } from './components/TechStack';
-import { MarqueeDivider } from './components/MarqueeDivider';
+import { ZoneTransition } from './components/ZoneTransition';
 import { StudioShowcase } from './components/StudioShowcase';
 import { Footer } from './components/Footer';
 import { SketchbookDrawer } from './components/SketchbookDrawer';
@@ -48,7 +48,7 @@ function AppContent() {
           <Hero onOpenSketchbook={() => setSketchbookOpen(true)} />
           <ProjectsSection />
           <TechStack />
-          <MarqueeDivider />
+          <ZoneTransition />
           <StudioShowcase onOpenSketchbook={() => setSketchbookOpen(true)} />
         </main>
 
