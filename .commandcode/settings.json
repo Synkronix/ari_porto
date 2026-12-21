@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(npm:*)",
+      "Shell(Get-ChildItem:*)",
+      "Shell(Select-Object:*)",
+      "Shell(.FullName:*)",
+      "Shell(\\.bg-bg,\\.text-ink,\\.rounded-card,\\.rounded-media,\\.rounded-pill,\\.text-mono-label,\\.blueprint-grid,\\.shadow-elev-1,\\.ease-standard,\\.text-on-accent,\\.bg-tint,\\.border-line:*)",
+      "Shell(foreach:*)",
+      "Shell({:*)",
+      "Shell(Select-String:*)",
+      "Shell(Measure-Object:*)",
+      "Shell(.Count:*)",
+      "powershell",
+      "Shell(Remove-Item:*)",
+      "Shell(Test-Path:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
