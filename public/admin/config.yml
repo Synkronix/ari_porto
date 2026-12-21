@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: Synkronix/ari_porto
   branch: main
+  base_url: https://decap-proxy.synchronix.workers.dev
+  auth_endpoint: /auth
 
 local_backend: true
 
