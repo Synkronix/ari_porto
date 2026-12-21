@@ -1,14 +1,9 @@
 import { useRef } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type Variants,
-} from 'framer-motion';
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { ArrowUpRight, Palette } from 'lucide-react';
 import { useViewMode } from '../context/ViewModeContext';
-import { artwork, site } from '../data/portfolio';
+import { artwork, site } from '../content';
 import { cn } from '../lib/cn';
 import { SPRING } from '../lib/motion';
 import type { ArtworkItem, ViewMode } from '../types/portfolio';
@@ -65,7 +60,6 @@ function ArtworkCard({ item, index, mode, reduced, onOpenSketchbook }: ArtworkCa
       <Tilt maxTilt={3} className="block">
         <motion.button
           type="button"
-          data-cursor="INSPECT ART"
           onClick={onOpenSketchbook}
           aria-label={`Open ${item.title} in sketchbook`}
           variants={tileVariants}
@@ -99,7 +93,7 @@ function ArtworkCard({ item, index, mode, reduced, onOpenSketchbook }: ArtworkCa
             />
           )}
 
-          <span className="absolute left-3 top-3 z-20 -rotate-2 rounded-xs border border-line bg-surface/90 px-2 py-1 text-mono-label text-ink backdrop-blur-sm">
+          <span className="absolute left-3 top-3 z-20 -rotate-2 rounded-xs border border-line bg-surface px-2 py-1 text-mono-label text-ink">
             {item.category.replace('_', ' ')}
           </span>
 
@@ -111,7 +105,7 @@ function ArtworkCard({ item, index, mode, reduced, onOpenSketchbook }: ArtworkCa
             )}
           >
             <CornerBrackets className="m-3" />
-            <span className="absolute right-3 top-3 rounded-xs border border-accent/50 bg-bg/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-accent opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+            <span className="absolute right-3 top-3 rounded-xs border border-accent/50 bg-bg px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               {item.dimensions}
             </span>
           </div>

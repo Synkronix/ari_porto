@@ -1,0 +1,436 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: public/artwork
+public_folder: /artwork
+
+slug:
+  encoding: unicode
+  clean_accents: true
+
+collections:
+  - name: site
+    label: Site Settings / Hero
+    files:
+      - name: site
+        label: Site Settings
+        file: src/content/site.json
+        fields:
+          - label: Handle / Name
+            name: name
+            widget: string
+          - label: Role
+            name: role
+            widget: string
+          - label: Art Mode Status Badge
+            name: statusArt
+            widget: string
+          - label: System Mode Status Badge
+            name: statusSystem
+            widget: string
+          - label: Accent Color (optional hex)
+            name: accentColor
+            widget: string
+            required: false
+            pattern:
+              - "^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6})?$"
+              - "Use a hex color like #1D4ED8, or leave empty for the default accent."
+            hint: "Leave empty to keep the current theme accent color."
+          - label: Visible Sections
+            name: visibility
+            widget: object
+            collapsed: false
+            fields:
+              - label: Show Hero
+                name: hero
+                widget: boolean
+                default: true
+              - label: Show Engineering Projects
+                name: projects
+                widget: boolean
+                default: true
+              - label: Show Technical Stack
+                name: stack
+                widget: boolean
+                default: true
+              - label: Show Zone Transition
+                name: zoneTransition
+                widget: boolean
+                default: true
+              - label: Show Art Studio & Sketchbook Showcase
+                name: studio
+                widget: boolean
+                default: true
+              - label: Show Footer
+                name: footer
+                widget: boolean
+                default: true
+          - label: Hero Text
+            name: hero
+            widget: object
+            collapsed: false
+            fields:
+              - label: Eyebrow
+                name: eyebrow
+                widget: string
+              - label: Headline Segments
+                name: headline
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - label: Text
+                    name: text
+                    widget: string
+                  - label: Accent
+                    name: accent
+                    widget: select
+                    required: false
+                    options:
+                      - label: None
+                        value: ""
+                      - label: Accent
+                        value: accent
+                      - label: Hydro
+                        value: hydro
+              - label: Subheadline
+                name: lead
+                widget: text
+          - label: Social Links
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - label: GitHub Username
+                name: github
+                widget: string
+              - label: GitHub URL
+                name: githubUrl
+                widget: string
+              - label: LinkedIn Username
+                name: linkedin
+                widget: string
+                required: false
+              - label: LinkedIn URL
+                name: linkedinUrl
+                widget: string
+                required: false
+              - label: Twitter / X Handle
+                name: twitter
+                widget: string
+                required: false
+              - label: Email
+                name: email
+                widget: string
+          - label: Studio Section
+            name: studio
+            widget: object
+            collapsed: true
+            fields:
+              - label: Eyebrow
+                name: eyebrow
+                widget: string
+              - label: Title
+                name: title
+                widget: string
+              - label: Commission Label
+                name: commissionLabel
+                widget: string
+              - label: CTA Button Label
+                name: cta
+                widget: string
+          - label: Engineering Section Heading
+            name: projects
+            widget: object
+            collapsed: true
+            fields:
+              - label: Eyebrow
+                name: eyebrow
+                widget: string
+              - label: Title
+                name: title
+                widget: string
+              - label: Description
+                name: description
+                widget: text
+          - label: Stack Section Heading
+            name: stack
+            widget: object
+            collapsed: true
+            fields:
+              - label: Eyebrow
+                name: eyebrow
+                widget: string
+              - label: Title
+                name: title
+                widget: string
+          - label: Primary Marquee Items
+            name: marquee
+            widget: list
+          - label: Secondary Marquee Items
+            name: marqueeSecondary
+            widget: list
+          - label: Sketchbook Labels
+            name: sketchbook
+            widget: object
+            collapsed: true
+            fields:
+              - label: Title
+                name: title
+                widget: string
+              - label: Subtitle
+                name: subtitle
+                widget: string
+              - label: Empty State
+                name: empty
+                widget: string
+              - label: Trigger Label
+                name: trigger
+                widget: string
+          - label: Footer
+            name: footer
+            widget: object
+            collapsed: true
+            fields:
+              - label: Bio
+                name: bio
+                widget: text
+              - label: Connect Label
+                name: connectLabel
+                widget: string
+              - label: Colophon Label
+                name: colophonLabel
+                widget: string
+              - label: Colophon Items
+                name: colophon
+                widget: list
+              - label: Rights Text
+                name: rights
+                widget: string
+              - label: Crafted Text
+                name: crafted
+                widget: string
+      - name: hero
+        label: Hero Artwork & Stickers
+        file: src/content/hero.json
+        fields:
+          - label: Main Image
+            name: imageUrl
+            widget: image
+          - label: Image Alt Text
+            name: imageAlt
+            widget: string
+          - label: Width (px)
+            name: width
+            widget: number
+            value_type: int
+            min: 1
+          - label: Height (px)
+            name: height
+            widget: number
+            value_type: int
+            min: 1
+          - label: Palette Colors (hex)
+            name: palette
+            widget: list
+          - label: Supporting Stickers
+            name: stickers
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - label: ID
+                name: id
+                widget: string
+              - label: Image
+                name: imageUrl
+                widget: image
+              - label: Alt Text
+                name: imageAlt
+                widget: string
+              - label: Caption
+                name: caption
+                widget: string
+  - name: projects
+    label: Engineering Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    delete: true
+    extension: json
+    format: json
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Order
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: string
+        required: false
+      - label: Tagline
+        name: tagline
+        widget: string
+      - label: Summary
+        name: description
+        widget: text
+      - label: Tech Stack Tags
+        name: techStack
+        widget: list
+      - label: Key Art / Thumbnail
+        name: imageUrl
+        widget: image
+        required: false
+      - label: Key Art Alt Text
+        name: imageAlt
+        widget: string
+        required: false
+      - label: Demo URL
+        name: demoUrl
+        widget: string
+        required: false
+      - label: Repository URL
+        name: repoUrl
+        widget: string
+        required: false
+      - label: System Metrics
+        name: metrics
+        widget: list
+        required: false
+      - label: System / X-Ray Nodes
+        name: architecture
+        widget: list
+        required: false
+        summary: "{{fields.label}} ({{fields.type}})"
+        hint: "Nodes connect sequentially from top to bottom; arrows are drawn automatically."
+        fields:
+          - label: Node ID
+            name: id
+            widget: string
+          - label: Label
+            name: label
+            widget: string
+          - label: X Position
+            name: x
+            widget: number
+            value_type: int
+            default: 40
+          - label: Y Position
+            name: y
+            widget: number
+            value_type: int
+            default: 60
+          - label: Node Type
+            name: type
+            widget: select
+            options:
+              - label: Client
+                value: client
+              - label: Server
+                value: server
+              - label: Database
+                value: db
+              - label: Service
+                value: service
+  - name: stack
+    label: Technical Stack
+    files:
+      - name: stack
+        label: Stack Categories
+        file: src/content/stack.json
+        fields:
+          - label: Skill Categories
+            name: skills
+            widget: list
+            summary: "{{fields.category}}"
+            fields:
+              - label: ID
+                name: id
+                widget: string
+              - label: Category
+                name: category
+                widget: string
+              - label: Icon
+                name: icon
+                widget: select
+                options:
+                  - label: Code
+                    value: code
+                  - label: CPU
+                    value: cpu
+                  - label: Palette
+                    value: palette
+              - label: Skills / Tools
+                name: items
+                widget: list
+  - name: artwork
+    label: Artwork / Sketchbook Gallery
+    label_singular: Artwork
+    folder: src/content/artwork
+    create: true
+    delete: true
+    extension: json
+    format: json
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Order
+        name: order
+        widget: number
+        value_type: int
+        default: 100
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - label: Character Art
+            value: CHARACTER_ART
+          - label: Fan Art
+            value: FAN_ART
+          - label: Sketch
+            value: SKETCH
+          - label: Concept
+            value: CONCEPT
+      - label: Image
+        name: imageUrl
+        widget: image
+      - label: Alt Text
+        name: imageAlt
+        widget: string
+      - label: Width (px)
+        name: width
+        widget: number
+        value_type: int
+        min: 1
+      - label: Height (px)
+        name: height
+        widget: number
+        value_type: int
+        min: 1
+      - label: Dimensions Label
+        name: dimensions
+        widget: string
+        hint: "Example: 4081 × 4130 px"
+      - label: Year
+        name: year
+        widget: number
+        value_type: int
+      - label: Palette Colors (hex)
+        name: palette
+        widget: list
+      - label: Short Note
+        name: note
+        widget: text
+        required: false

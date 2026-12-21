@@ -1,12 +1,8 @@
 import { useRef } from 'react';
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import { artwork, site } from '../data/portfolio';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
+import { artwork, site } from '../content';
+import type { ArtworkItem } from '../types/portfolio';
 import { MarqueeRow } from './MarqueeDivider';
 import { CornerBrackets } from './ui/CornerBrackets';
 import { GraphBackdrop } from './ui/GraphBackdrop';
@@ -27,7 +23,10 @@ const collageItems = [
     className: 'left-[7%] top-[18%] hidden w-24 rotate-[-8deg] md:block md:w-28',
     parallax: 2,
   },
-];
+].filter(
+  (item): item is { art: ArtworkItem; className: string; parallax: number } =>
+    item.art !== undefined,
+);
 
 export function ZoneTransition() {
   const reduced = useReducedMotion();
@@ -88,15 +87,14 @@ export function ZoneTransition() {
               </p>
             </div>
             <p className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted sm:block">
-              Keep scrolling ↓
-            </p>
+              Keep scrolling ↓            </p>
           </div>
 
-          {collageItems.map((item, index) => (
+          {collageItems.map((item) => (
             <motion.div
               key={item.art.id}
               aria-hidden="true"
-              style={{ y: reduced ? 0 : collageY[index] }}
+              style={{ y: reduced ? 0 : collageY[item.parallax] }}
               className={`pointer-events-none absolute z-10 rounded-md border border-line bg-surface p-1.5 pb-2 shadow-elev-2 ${item.className}`}
             >
               <img
@@ -128,7 +126,6 @@ export function ZoneTransition() {
             style={{ clipPath: 'polygon(0 0, 100% 0, 90% 100%, 0 100%)' }}
           >
             <div className="blueprint-grid absolute inset-0 opacity-70" />
-            <GraphBackdrop tone="dark" className="opacity-50" />
             <CornerBrackets className="m-6 text-[#38BDF8] opacity-60" />
 
             <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-10">

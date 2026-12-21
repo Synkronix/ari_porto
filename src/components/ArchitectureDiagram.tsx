@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import type { ArchitectureNode } from '../types/portfolio';
 
 interface ArchitectureDiagramProps {

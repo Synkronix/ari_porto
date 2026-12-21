@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion, useSpring, useTransform } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { useViewMode } from '../context/ViewModeContext';
-import { heroArtwork } from '../data/portfolio';
+import { heroArtwork } from '../content';
 import { cn } from '../lib/cn';
 import { SPRING, SPRING_CONFIG } from '../lib/motion';
 import { CornerBrackets } from './ui/CornerBrackets';
@@ -124,11 +125,10 @@ export function HeroCharacterCanvas({ onOpenSketchbook }: HeroCharacterCanvasPro
         type="button"
         onClick={onOpenSketchbook}
         aria-label="Open illustration sketchbook"
-        data-cursor="OPEN ART"
         whileHover={reduced ? undefined : { scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
         transition={SPRING}
-        className="absolute -left-1 -top-2 z-30 flex h-20 w-20 items-center justify-center rounded-full border border-line bg-surface/95 text-accent shadow-elev-2 backdrop-blur-sm sm:h-24 sm:w-24"
+        className="absolute -left-1 -top-2 z-30 flex h-20 w-20 items-center justify-center rounded-full border border-line bg-surface text-accent shadow-elev-2 sm:h-24 sm:w-24"
       >
         <svg viewBox="0 0 120 120" className="spin-slow h-full w-full p-1.5" aria-hidden="true">
           <defs>
@@ -303,14 +303,13 @@ export function HeroCharacterCanvas({ onOpenSketchbook }: HeroCharacterCanvasPro
           type="button"
           onClick={onOpenSketchbook}
           aria-label="Open illustration sketchbook"
-          data-cursor="OPEN ART"
-          className="absolute inset-0 z-20 rounded-media"
+            className="absolute inset-0 z-20 rounded-media"
         />
 
         <div
           ref={hudRef}
           className={cn(
-            'pointer-events-none absolute bottom-4 left-4 z-30 rounded-xs border border-line bg-surface/80 px-2 py-1 font-mono text-[10px] tracking-wide text-ink-muted backdrop-blur-sm sm:text-[11px]',
+            'pointer-events-none absolute bottom-4 left-4 z-30 rounded-xs border border-line bg-surface/90 px-2 py-1 font-mono text-[10px] tracking-wide text-ink-muted sm:text-[11px]',
             finePointer ? 'block' : 'hidden',
           )}
         >

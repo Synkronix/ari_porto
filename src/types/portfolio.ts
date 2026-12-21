@@ -1,10 +1,21 @@
 export type ViewMode = 'ART' | 'SYSTEM';
 
-export type ArtworkCategory = 'CHARACTER_ART' | 'SKETCH' | 'CONCEPT';
+export type ArtworkCategory = 'CHARACTER_ART' | 'FAN_ART' | 'SKETCH' | 'CONCEPT';
 
 export type ArchitectureNodeType = 'client' | 'server' | 'db' | 'service';
 
 export type SkillIcon = 'code' | 'cpu' | 'palette';
+
+export type SectionKey = 'hero' | 'projects' | 'stack' | 'zoneTransition' | 'studio' | 'footer';
+
+export interface SectionVisibility {
+  hero: boolean;
+  projects: boolean;
+  stack: boolean;
+  zoneTransition: boolean;
+  studio: boolean;
+  footer: boolean;
+}
 
 export interface ArchitectureNode {
   id: string;
@@ -17,6 +28,7 @@ export interface ArchitectureNode {
 export interface Project {
   id: string;
   title: string;
+  category?: string;
   tagline: string;
   description: string;
   techStack: string[];
@@ -54,6 +66,7 @@ export interface ArtworkItem {
   dimensions: string;
   year: number;
   palette: string[];
+  note?: string;
 }
 
 export interface HeroSticker {
@@ -91,6 +104,8 @@ export interface SiteContent {
   role: string;
   statusArt: string;
   statusSystem: string;
+  accentColor?: string;
+  visibility: SectionVisibility;
   hero: {
     eyebrow: string;
     headline: HeadlineSegment[];

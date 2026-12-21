@@ -1,0 +1,40 @@
+{
+  "skills": [
+    {
+      "id": "frontend",
+      "category": "Frontend & UI",
+      "icon": "code",
+      "items": [
+        "React 19 + TypeScript",
+        "Tailwind CSS v4",
+        "Framer Motion",
+        "SVG & Canvas APIs",
+        "Responsive Design"
+      ]
+    },
+    {
+      "id": "backend",
+      "category": "Backend & Systems",
+      "icon": "cpu",
+      "items": [
+        "Node.js & Express",
+        "PostgreSQL & MySQL",
+        "Nginx & Infrastructure",
+        "Bash & Automation",
+        "Real-time Architecture"
+      ]
+    },
+    {
+      "id": "art",
+      "category": "Tools & Art",
+      "icon": "palette",
+      "items": [
+        "Figma & Design Systems",
+        "SVG Animation",
+        "Interactive Diagrams",
+        "Git & DevOps",
+        "Visual Craft"
+      ]
+    }
+  ]
+}

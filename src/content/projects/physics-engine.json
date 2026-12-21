@@ -1,0 +1,46 @@
+{
+  "order": 3,
+  "title": "Interactive Physics Engine",
+  "category": "Graphics & Simulation",
+  "tagline": "2D rigid-body simulation with canvas rendering",
+  "description": "GPU-accelerated physics simulation supporting collision detection, constraints, and real-time visualization with custom particle effects.",
+  "techStack": [
+    "Canvas API",
+    "JavaScript",
+    "WASM",
+    "Three.js"
+  ],
+  "imageUrl": "/artwork/project-physics.svg",
+  "imageAlt": "Physics engine canvas with trajectories and geometric bodies",
+  "demoUrl": "https://physics.example.com",
+  "repoUrl": "https://github.com/devi/physics-engine",
+  "metrics": [
+    "60fps sustained performance",
+    "Up to 500 dynamic bodies",
+    "Accurate collision response",
+    "Custom constraint solver"
+  ],
+  "architecture": [
+    {
+      "id": "input",
+      "label": "Input Handler",
+      "x": 40,
+      "y": 130,
+      "type": "client"
+    },
+    {
+      "id": "sim",
+      "label": "Physics Solver",
+      "x": 220,
+      "y": 130,
+      "type": "service"
+    },
+    {
+      "id": "render",
+      "label": "Canvas Renderer",
+      "x": 400,
+      "y": 130,
+      "type": "client"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ViewModeProvider, useViewMode } from './context/ViewModeContext';
+import { site } from './content';
+import { MotionProvider } from './context/MotionContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -9,7 +11,6 @@ import { StudioShowcase } from './components/StudioShowcase';
 import { Footer } from './components/Footer';
 import { SketchbookDrawer } from './components/SketchbookDrawer';
 import { PointerSpotlight } from './components/PointerSpotlight';
-import { CursorBadge } from './components/CursorBadge';
 import { IntroCurtain } from './components/IntroCurtain';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ModeWipe } from './components/ModeWipe';
@@ -18,6 +19,18 @@ import { cn } from './lib/cn';
 function AppContent() {
   const { mode } = useViewMode();
   const [sketchbookOpen, setSketchbookOpen] = useState(false);
+  const { accentColor, visibility } = site;
+
+  useEffect(() => {
+    if (!accentColor) return;
+    const root = document.documentElement;
+    const previous = root.style.getPropertyValue('--mode-accent');
+    root.style.setProperty('--mode-accent', accentColor);
+    return () => {
+      if (previous) root.style.setProperty('--mode-accent', previous);
+      else root.style.removeProperty('--mode-accent');
+    };
+  }, [accentColor]);
 
   return (
     <div id="top" className="relative min-h-dvh">
@@ -29,7 +42,6 @@ function AppContent() {
         )}
       />
       <PointerSpotlight />
-      <CursorBadge />
       <ScrollProgress />
       <ModeWipe />
       <IntroCurtain />
@@ -45,14 +57,16 @@ function AppContent() {
         <Header onSketchbookToggle={() => setSketchbookOpen(true)} />
 
         <main id="main">
-          <Hero onOpenSketchbook={() => setSketchbookOpen(true)} />
-          <ProjectsSection />
-          <TechStack />
-          <ZoneTransition />
-          <StudioShowcase onOpenSketchbook={() => setSketchbookOpen(true)} />
+          {visibility.hero && <Hero onOpenSketchbook={() => setSketchbookOpen(true)} />}
+          {visibility.projects && <ProjectsSection />}
+          {visibility.stack && <TechStack />}
+          {visibility.zoneTransition && <ZoneTransition />}
+          {visibility.studio && (
+            <StudioShowcase onOpenSketchbook={() => setSketchbookOpen(true)} />
+          )}
         </main>
 
-        <Footer />
+        {visibility.footer && <Footer />}
       </div>
 
       <SketchbookDrawer isOpen={sketchbookOpen} onClose={() => setSketchbookOpen(false)} />
@@ -62,8 +76,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ViewModeProvider>
-      <AppContent />
-    </ViewModeProvider>
+    <MotionProvider>
+      <ViewModeProvider>
+        <AppContent />
+      </ViewModeProvider>
+    </MotionProvider>
   );
 }

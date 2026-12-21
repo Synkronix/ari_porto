@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { useViewMode } from '../context/ViewModeContext';
 
 export function PointerSpotlight() {
@@ -19,6 +19,17 @@ export function PointerSpotlight() {
     let frame = 0;
     let started = false;
 
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      el.style.transform = `translate3d(${currentX - 200}px, ${currentY - 200}px, 0)`;
+      if (Math.abs(targetX - currentX) < 0.3 && Math.abs(targetY - currentY) < 0.3) {
+        frame = 0;
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
     const handleMove = (event: PointerEvent) => {
       targetX = event.clientX;
       targetY = event.clientY;
@@ -28,16 +39,9 @@ export function PointerSpotlight() {
         currentY = targetY;
         el.style.opacity = '1';
       }
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      el.style.transform = `translate3d(${currentX - 200}px, ${currentY - 200}px, 0)`;
-      frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
     window.addEventListener('pointermove', handleMove, { passive: true });
 
     return () => {

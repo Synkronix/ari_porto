@@ -1,6 +1,6 @@
 import { Code, Mail, Terminal } from 'lucide-react';
 import { useViewMode } from '../context/ViewModeContext';
-import { contact, site } from '../data/portfolio';
+import { contact, site } from '../content';
 import { Magnetic } from './ui/Magnetic';
 
 const year = new Date().getFullYear();

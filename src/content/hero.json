@@ -1,0 +1,32 @@
+{
+  "imageUrl": "/artwork/web/mita.jpg",
+  "imageAlt": "MITA pop-art portrait with pink, cyan, and yellow paint shapes in a circular frame",
+  "width": 4081,
+  "height": 4130,
+  "palette": [
+    "#F472B6",
+    "#38BDF8",
+    "#FDE047",
+    "#1F2747"
+  ],
+  "stickers": [
+    {
+      "id": "navia",
+      "imageUrl": "/artwork/web/navia.jpg",
+      "imageAlt": "Portrait study of Navia with blonde curls and a wide hat",
+      "caption": "NAVIA // STUDY"
+    },
+    {
+      "id": "moona",
+      "imageUrl": "/artwork/web/moona.jpg",
+      "imageAlt": "Moona holding a glowing sparkler at night",
+      "caption": "MOONA // NIGHT"
+    },
+    {
+      "id": "kanade",
+      "imageUrl": "/artwork/web/kanade-3.jpg",
+      "imageAlt": "Warm pink sketch portrait of Otonose Kanade with floating hearts",
+      "caption": "KANADE // SOFT"
+    }
+  ]
+}

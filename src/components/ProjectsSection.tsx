@@ -1,4 +1,4 @@
-import { projects, site } from '../data/portfolio';
+import { projects, site } from '../content';
 import { ProjectCard } from './ProjectCard';
 import { SectionHeader } from './ui/SectionHeader';
 

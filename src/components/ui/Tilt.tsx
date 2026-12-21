@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { motion, useReducedMotion, useSpring } from 'framer-motion';
+import { motion, useSpring } from 'framer-motion';
+import { useReducedMotion } from '../../context/MotionContext';
 import { cn } from '../../lib/cn';
 import { SPRING_CONFIG } from '../../lib/motion';
 

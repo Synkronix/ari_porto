@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { artwork, artworkCategories, site } from '../data/portfolio';
+import { artwork, artworkCategories, site } from '../content';
 import { SPRING } from '../lib/motion';
 import type { ArtworkCategory, ArtworkItem } from '../types/portfolio';
 
@@ -126,7 +127,7 @@ export function SketchbookDrawer({ isOpen, onClose }: SketchbookDrawerProps) {
             <motion.div
               aria-hidden="true"
               onClick={closeDrawer}
-              className="absolute inset-0 bg-overlay backdrop-blur-sm"
+              className="absolute inset-0 bg-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -223,7 +224,6 @@ export function SketchbookDrawer({ isOpen, onClose }: SketchbookDrawerProps) {
                           <motion.button
                             key={item.id}
                             type="button"
-                            data-cursor="INSPECT ART"
                             onClick={() => setSelectedArt(item)}
                             aria-label={`View ${item.title}`}
                             initial={{ opacity: 0, scale: reduced ? 1 : 0.94 }}
@@ -269,7 +269,7 @@ export function SketchbookDrawer({ isOpen, onClose }: SketchbookDrawerProps) {
             <motion.div
               aria-hidden="true"
               onClick={() => setSelectedArt(null)}
-              className="absolute inset-0 bg-overlay backdrop-blur-md"
+              className="absolute inset-0 bg-[rgba(2,6,23,0.82)]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -347,7 +347,7 @@ export function SketchbookDrawer({ isOpen, onClose }: SketchbookDrawerProps) {
                       type="button"
                       onClick={() => stepArtwork(-1)}
                       aria-label="Previous artwork"
-                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink backdrop-blur-sm transition-colors duration-150 hover:border-accent hover:text-accent"
+                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
                     >
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -355,7 +355,7 @@ export function SketchbookDrawer({ isOpen, onClose }: SketchbookDrawerProps) {
                       type="button"
                       onClick={() => stepArtwork(1)}
                       aria-label="Next artwork"
-                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface/90 text-ink backdrop-blur-sm transition-colors duration-150 hover:border-accent hover:text-accent"
+                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
                     </button>

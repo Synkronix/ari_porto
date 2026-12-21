@@ -1,0 +1,54 @@
+{
+  "order": 2,
+  "title": "DeployKit",
+  "category": "Infrastructure",
+  "tagline": "Serverless static hosting platform",
+  "description": "ZIP-based deployment platform with automatic Nginx config generation, Cloudflare Tunnel integration, and MySQL persistence.",
+  "techStack": [
+    "PHP 8.1",
+    "Nginx",
+    "MySQL",
+    "Cloudflare",
+    "Bash"
+  ],
+  "imageUrl": "/artwork/project-deploykit.svg",
+  "imageAlt": "DeployKit pipeline with upload, routing, and tunnel cards",
+  "demoUrl": "https://deploykit.kroombox.com",
+  "repoUrl": "https://github.com/Synkronix/deploykit",
+  "metrics": [
+    "Sub-100ms deployment",
+    "Wildcard subdomain routing",
+    "Zero-downtime reloads",
+    "Token-scoped admin deletion"
+  ],
+  "architecture": [
+    {
+      "id": "upload",
+      "label": "Upload Handler",
+      "x": 40,
+      "y": 60,
+      "type": "server"
+    },
+    {
+      "id": "nginx",
+      "label": "Nginx Config Gen",
+      "x": 220,
+      "y": 60,
+      "type": "service"
+    },
+    {
+      "id": "cf",
+      "label": "Cloudflare Tunnel",
+      "x": 400,
+      "y": 60,
+      "type": "service"
+    },
+    {
+      "id": "storage",
+      "label": "Storage Layer",
+      "x": 220,
+      "y": 160,
+      "type": "db"
+    }
+  ]
+}

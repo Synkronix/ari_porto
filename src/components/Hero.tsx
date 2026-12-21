@@ -1,7 +1,8 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { Code, Terminal } from 'lucide-react';
-import { contact, heroArtwork, site } from '../data/portfolio';
+import { contact, heroArtwork, site } from '../content';
 import { SPRING } from '../lib/motion';
 import { AmbientBackdrop } from './ui/AmbientBackdrop';
 import { AnimatedHeadline } from './ui/AnimatedHeadline';

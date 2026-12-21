@@ -1,0 +1,54 @@
+{
+  "order": 1,
+  "title": "Hermes Agent",
+  "category": "AI Platform",
+  "tagline": "Autonomous AI development environment",
+  "description": "Full-stack AI platform enabling autonomous agents to write code, review PRs, and orchestrate parallel workstreams with human oversight.",
+  "techStack": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Python",
+    "WebSocket"
+  ],
+  "imageUrl": "/artwork/project-hermes.svg",
+  "imageAlt": "Hermes Agent dark interface with agent panes and status cards",
+  "demoUrl": "https://hermes-agent.nousresearch.com",
+  "repoUrl": "https://github.com/nousresearch/hermes",
+  "metrics": [
+    "Real-time agent orchestration",
+    "Multi-language code execution",
+    "Live transcript streaming",
+    "Role-based access control"
+  ],
+  "architecture": [
+    {
+      "id": "client",
+      "label": "Web Client",
+      "x": 40,
+      "y": 60,
+      "type": "client"
+    },
+    {
+      "id": "api",
+      "label": "API Gateway",
+      "x": 220,
+      "y": 60,
+      "type": "server"
+    },
+    {
+      "id": "agent",
+      "label": "Agent Runtime",
+      "x": 220,
+      "y": 160,
+      "type": "service"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "x": 400,
+      "y": 160,
+      "type": "db"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { useViewMode } from '../context/ViewModeContext';
 
 export function ModeWipe() {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { site } from '../data/portfolio';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
+import { site } from '../content';
 
 const STORAGE_KEY = 'synx.intro';
 

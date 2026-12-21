@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, type Transition } from 'framer-motion';
+import { AnimatePresence, motion, type Transition } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { Code, ExternalLink } from 'lucide-react';
 import { useViewMode } from '../context/ViewModeContext';
 import type { Project, ViewMode } from '../types/portfolio';
@@ -39,7 +40,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <Tilt maxTilt={4} className="h-full">
         <motion.article
-          data-cursor="VIEW PROJECT"
           whileHover={reduced ? undefined : { y: -5 }}
           transition={SPRING}
           className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors duration-150 hover:border-accent"
@@ -64,7 +64,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                       className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                     />
                   )}
-                  <span className="absolute bottom-3 left-3 rounded-xs border border-line bg-surface/85 px-2 py-1 text-mono-label text-ink-2 backdrop-blur-sm [transform:translateZ(26px)]">
+                  <span className="absolute bottom-3 left-3 rounded-xs border border-line bg-surface/90 px-2 py-1 text-mono-label text-ink-2 [transform:translateZ(26px)]">
                     Key Art
                   </span>
                 </motion.div>
@@ -121,8 +121,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     {project.metrics.map((metric) => (
                       <li key={metric} className="flex gap-2">
                         <span aria-hidden="true" className="text-accent">
-                          →
-                        </span>
+                          →                        </span>
                         <span>{metric}</span>
                       </li>
                     ))}

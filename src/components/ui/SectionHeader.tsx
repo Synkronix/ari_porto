@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../../context/MotionContext';
 import { cn } from '../../lib/cn';
 import { SPRING } from '../../lib/motion';
 import { AnimatedHeadline } from './AnimatedHeadline';

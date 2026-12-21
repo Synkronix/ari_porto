@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'framer-motion';
-import { site } from '../data/portfolio';
+import { motion, useAnimationFrame, useInView, useMotionValue } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
+import { site } from '../content';
 
 interface MarqueeRowProps {
   items: string[];

@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../../context/MotionContext';
 import { useViewMode } from '../../context/ViewModeContext';
 import type { ViewMode } from '../../types/portfolio';
 import { cn } from '../../lib/cn';

@@ -13,7 +13,12 @@
       "Shell(.Count:*)",
       "powershell",
       "Shell(Remove-Item:*)",
-      "Shell(Test-Path:*)"
+      "Shell(Test-Path:*)",
+      "Shell(node -e \"const fs=require('fs'),path=require('path');function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.tsx')){const lines=fs.readFileSync(p,'utf8').split(/\\r?\\n/);lines.forEach((l,i)=>{if(/[\\uFFFD]|窶|竊|・|｢|ｦ/.test(l))console.log(p+':'+(i+1)+':'+l.trim())})}}}walk('src/components');\")",
+      "Shell(node -e \"const fs=require('fs'),path=require('path');function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.tsx')){const s=fs.readFileSync(p,'utf8');const bad=[...s].filter(c=>c.charCodeAt(0)>127);if(bad.length){const uniq=[...new Set(bad)].map(c=>'U+'+c.charCodeAt(0).toString(16).toUpperCase());console.log(p, uniq.join(' '))}}}}walk('src/components');\")",
+      "Shell(node -e \"const fs=require('fs');for(const f of ['src/components/Hero.tsx','src/components/ProjectCard.tsx','src/components/TechStack.tsx','src/components/ZoneTransition.tsx']){const lines=fs.readFileSync(f,'utf8').split(/\\r?\\n/);lines.forEach((l,i)=>{if(/[\\u2001\\u2181]/.test(l))console.log(f+':'+(i+1)+' '+JSON.stringify(l))})}\")",
+      "Shell(node -e \"const fs=require('fs');let h=fs.readFileSync('src/components/Hero.tsx','utf8');h=h.replace('PALETTE \\u2001EMITA.PNG','PALETTE \\u2014 MITA.PNG');fs.writeFileSync('src/components/Hero.tsx',h);for(const f of ['src/components/ProjectCard.tsx','src/components/TechStack.tsx']){let s=fs.readFileSync(f,'utf8');s=s.replace(/\\u2181E/g,'\\u2192');fs.writeFileSync(f,s)}let z=fs.readFileSync('src/components/ZoneTransition.tsx','utf8');z=z.replace('Keep scrolling \\u2181E','Keep scrolling \\u2193');z=z.replace('\\u2181E/span>','\\u2192</span>');z=z.replace(/\\u2181E/g,'\\u2192');fs.writeFileSync('src/components/ZoneTransition.tsx',z);console.log('fixed');\")",
+      "Shell(node -e \"const fs=require('fs');const files=['Footer.tsx','Header.tsx','Hero.tsx','HeroCharacterCanvas.tsx','IntroCurtain.tsx','ProjectCard.tsx','SketchbookDrawer.tsx','StudioShowcase.tsx','TechStack.tsx','ZoneTransition.tsx'].map(f=>'src/components/'+f);for(const f of files){const s=fs.readFileSync(f,'utf8');const u=[...new Set([...s].filter(c=>c.charCodeAt(0)>127))].map(c=>'U+'+c.charCodeAt(0).toString(16).toUpperCase());console.log(f.split('/').pop(),u.join(' '))}\")"
     ],
     "deny": [],
     "defaultMode": "default"

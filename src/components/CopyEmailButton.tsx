@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { Check, Mail } from 'lucide-react';
-import { contact } from '../data/portfolio';
+import { contact } from '../content';
 import { Button } from './ui/Button';
 
 type CopyStatus = 'idle' | 'copied' | 'error';

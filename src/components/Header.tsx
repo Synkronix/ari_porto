@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { Palette } from 'lucide-react';
+import { Palette, Sparkles } from 'lucide-react';
+import { useMotionPreference } from '../context/MotionContext';
 import { useViewMode } from '../context/ViewModeContext';
-import { artwork, site } from '../data/portfolio';
+import { artwork, site } from '../content';
 import { cn } from '../lib/cn';
 import { SPRING } from '../lib/motion';
 import { Button } from './ui/Button';
@@ -16,6 +17,7 @@ interface HeaderProps {
 
 export function Header({ onSketchbookToggle }: HeaderProps) {
   const { mode } = useViewMode();
+  const { reduced, systemReduced, toggleMotion } = useMotionPreference();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
@@ -66,21 +68,48 @@ export function Header({ onSketchbookToggle }: HeaderProps) {
 
         <ModeToggle />
 
-        <Magnetic strength={0.22}>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={onSketchbookToggle}
-            className="shrink-0 px-2.5 sm:px-3"
-            aria-label={`Open sketchbook, ${artwork.length} artworks`}
+        <div className="flex shrink-0 items-center gap-2">
+          <motion.button
+            type="button"
+            onClick={toggleMotion}
+            whileTap={{ scale: 0.94 }}
+            transition={SPRING}
+            aria-pressed={!reduced}
+            aria-label={reduced ? 'Enable animations' : 'Disable animations'}
+            title={
+              reduced
+                ? systemReduced
+                  ? 'System animations are off — click to enable site motion'
+                  : 'Animations are off — click to enable'
+                : 'Animations are on — click to disable'
+            }
+            className={cn(
+              'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-mono-label transition-colors duration-150',
+              reduced
+                ? 'border-line bg-surface text-ink-2 hover:border-accent hover:text-accent'
+                : 'border-accent bg-tint text-accent',
+            )}
           >
-            <Palette className="h-4 w-4 text-accent" aria-hidden="true" />
-            <span className="hidden md:inline">{site.sketchbook.trigger}</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill border border-line-tint bg-tint px-1 font-mono text-[10px] font-medium text-accent">
-              {artwork.length}
-            </span>
-          </Button>
-        </Magnetic>
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">{reduced ? 'Motion Off' : 'Motion On'}</span>
+          </motion.button>
+
+          <Magnetic strength={0.22}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={onSketchbookToggle}
+              className="shrink-0 px-2.5 sm:px-3"
+              aria-label={`Open sketchbook, ${artwork.length} artworks`}
+            >
+              <Palette className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span className="hidden md:inline">{site.sketchbook.trigger}</span>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill border border-line-tint bg-tint px-1 font-mono text-[10px] font-medium text-accent">
+                {artwork.length}
+              </span>
+            </Button>
+          </Magnetic>
+        </div>
       </div>
     </motion.header>
   );

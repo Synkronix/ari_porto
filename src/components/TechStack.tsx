@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../context/MotionContext';
 import { Code, Cpu, Palette } from 'lucide-react';
 import { useViewMode } from '../context/ViewModeContext';
-import { site, skills } from '../data/portfolio';
+import { site, skills } from '../content';
 import { SPRING } from '../lib/motion';
 import type { SkillIcon } from '../types/portfolio';
 import { SectionHeader } from './ui/SectionHeader';
@@ -86,8 +87,7 @@ export function TechStack() {
                       className="flex gap-2 transition-[transform,color] duration-150 ease-standard hover:translate-x-0.5 hover:text-ink"
                     >
                       <span aria-hidden="true" className="text-accent">
-                        →
-                      </span>
+                        →                      </span>
                       <span>{item}</span>
                     </motion.li>
                   ))}

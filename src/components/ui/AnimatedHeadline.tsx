@@ -1,4 +1,5 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
+import { useReducedMotion } from '../../context/MotionContext';
 import { cn } from '../../lib/cn';
 import { SPRING } from '../../lib/motion';
 import type { HeadlineSegment } from '../../types/portfolio';

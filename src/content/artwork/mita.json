@@ -1,0 +1,18 @@
+{
+  "order": 2,
+  "title": "MITA — Pop Portrait",
+  "category": "CONCEPT",
+  "imageUrl": "/artwork/web/mita.jpg",
+  "imageAlt": "Pop-art portrait of MITA in a circular frame with pink, cyan, and yellow paint shapes",
+  "width": 4081,
+  "height": 4130,
+  "dimensions": "4081 × 4130 px",
+  "year": 2025,
+  "palette": [
+    "#F472B6",
+    "#38BDF8",
+    "#FDE047",
+    "#1F2747"
+  ],
+  "note": "Pop-art portrait used as the Hero centerpiece."
+}

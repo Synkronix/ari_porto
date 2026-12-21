@@ -1,0 +1,91 @@
+{
+  "name": "SYNX",
+  "role": "Full-Stack Engineer // Visual Artist",
+  "statusArt": "STUDIO OPEN",
+  "statusSystem": "SYSTEM ONLINE",
+  "accentColor": "",
+  "visibility": {
+    "hero": true,
+    "projects": true,
+    "stack": true,
+    "zoneTransition": true,
+    "studio": true,
+    "footer": true
+  },
+  "hero": {
+    "eyebrow": "FULL-STACK ENGINEER // 2D ILLUSTRATOR",
+    "headline": [
+      {
+        "text": "Building ",
+        "accent": ""
+      },
+      {
+        "text": "reliable systems",
+        "accent": "accent"
+      },
+      {
+        "text": " with ",
+        "accent": ""
+      },
+      {
+        "text": "expressive art",
+        "accent": "hydro"
+      }
+    ],
+    "lead": "Principal Frontend Engineer and 2D illustrator. I build real-time systems and design systems by day, then paint character illustrations and expressive worlds by night — technical depth with visual craft."
+  },
+  "contact": {
+    "email": "sinkuronii@gmail.com",
+    "github": "Synkronix",
+    "githubUrl": "https://github.com/Synkronix",
+    "linkedin": "Muhammad Ariansyah FS",
+    "linkedinUrl": "https://www.linkedin.com/in/muhammad-ariansyah-fajar-saputra-89ab24248/",
+    "twitter": "@Sinkuroo_"
+  },
+  "studio": {
+    "eyebrow": "02 // ART STUDIO",
+    "title": "The Studio & Illustration Showcase",
+    "commissionLabel": "COMMISSIONS: OPEN",
+    "cta": "Full Sketchbook"
+  },
+  "projects": {
+    "eyebrow": "01 // ENGINEERING",
+    "title": "Selected Engineering Projects",
+    "description": "Toggle between the interface and its technical architecture."
+  },
+  "stack": {
+    "eyebrow": "01 // ENGINEERING",
+    "title": "Technical Stack & Architecture"
+  },
+  "marquee": [
+    "SYSTEM ARCHITECTURE",
+    "2D CHARACTER ILLUSTRATION",
+    "FULL-STACK ENGINEERING",
+    "VISUAL CRAFT"
+  ],
+  "marqueeSecondary": [
+    "OPEN FOR COMMISSIONS",
+    "CHARACTER ILLUSTRATION",
+    "CONCEPT ART",
+    "PORTRAITS & CHIBI"
+  ],
+  "sketchbook": {
+    "title": "Sketchbook",
+    "subtitle": "Personal artwork & illustrations",
+    "empty": "No artwork in this category yet",
+    "trigger": "Sketchbook"
+  },
+  "footer": {
+    "bio": "Principal Frontend Engineer & Design Systems Architect. Building reliable systems with expressive interfaces and hand-painted illustration.",
+    "connectLabel": "CONNECT",
+    "colophonLabel": "COLOPHON",
+    "colophon": [
+      "React 19 + TypeScript",
+      "Tailwind CSS v4",
+      "Framer Motion",
+      "Vite Build System"
+    ],
+    "rights": "All rights reserved.",
+    "crafted": "Engineered with precision & craft"
+  }
+}

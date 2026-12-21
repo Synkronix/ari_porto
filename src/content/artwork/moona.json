@@ -1,0 +1,18 @@
+{
+  "order": 3,
+  "title": "Moona — Sparkler Night",
+  "category": "CHARACTER_ART",
+  "imageUrl": "/artwork/web/moona.jpg",
+  "imageAlt": "Moona with purple hair holding a glowing sparkler against a deep blue night sky",
+  "width": 3189,
+  "height": 3651,
+  "dimensions": "3189 × 3651 px",
+  "year": 2025,
+  "palette": [
+    "#2B2D5C",
+    "#7C5CBF",
+    "#FDE68A",
+    "#F472B6"
+  ],
+  "note": "Night scene focused on the warm sparkler glow."
+}
